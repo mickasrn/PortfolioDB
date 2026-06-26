@@ -1,0 +1,65 @@
+@model SorianoPortfolio.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<section class="contact reveal">
+    <div class="contact-copy">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's work together</h1>
+        <p class="page-lede">
+            Have a project, a critique, or just want to talk UI? Send a note
+            or reach me directly below.
+        </p>
+
+        <ul class="contact-list">
+            <li>
+                <span class="contact-label">Email</span>
+                <a href="mailto:mickasrn7@gmail.com">mickasrn7@gmail.com</a>
+            </li>
+            <li>
+                <span class="contact-label">Phone</span>
+                <a href="tel:09270497014">0927 049 7014</a>
+            </li>
+            <li>
+                <span class="contact-label">Location</span>
+                <span>Payatas B., Quezon City</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="contact-form-card">
+        @if (TempData["StatusMessage"] != null)
+        {
+            <p class="status-banner">@TempData["StatusMessage"]</p>
+        }
+
+        <!--
+            Full-stack now: this posts to HomeController.Contact, which
+            validates and saves the message to the MySQL ContactMessages
+            table, instead of just sitting there as markup.
+        -->
+        <form asp-action="Contact" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="field">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" placeholder="Your full name" />
+                <span asp-validation-for="Name" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" placeholder="you@email.com" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message" rows="5" placeholder="What's on your mind?"></textarea>
+                <span asp-validation-for="Message" class="field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            <p class="form-note">Saved straight to the database &mdash; check the <a asp-controller="Messages" asp-action="Index">Inbox</a>.</p>
+        </form>
+    </div>
+</section>

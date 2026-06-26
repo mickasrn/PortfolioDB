@@ -1,0 +1,44 @@
+@model IEnumerable<SorianoPortfolio.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Inbox";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">Contact</p>
+    <h1>Inbox</h1>
+    <p class="page-lede">Messages submitted through the Contact page, read straight from MySQL.</p>
+</section>
+
+<section class="page-head reveal" style="padding-top:0;">
+    @if (!Model.Any())
+    {
+        <p class="empty-note">No messages yet.</p>
+    }
+    else
+    {
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>@m.Name</td>
+                            <td><a href="mailto:@m.Email">@m.Email</a></td>
+                            <td>@m.Message</td>
+                            <td>@m.SubmittedAt.ToString("MMM d, yyyy h:mm tt")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

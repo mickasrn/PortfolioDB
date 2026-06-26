@@ -1,0 +1,30 @@
+@model SorianoPortfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Delete Project";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">Leadership &amp; Activities</p>
+    <h1>Delete this project?</h1>
+    <p class="page-lede">This removes it from the database permanently.</p>
+</section>
+
+<section class="info-grid reveal" style="grid-template-columns: 1fr;">
+    <div class="info-card">
+        <dl>
+            <div class="info-row"><dt>Title</dt><dd>@Model.Title</dd></div>
+            <div class="info-row"><dt>Category</dt><dd>@Model.Category</dd></div>
+            <div class="info-row"><dt>Role(s)</dt><dd>@Model.Roles</dd></div>
+            <div class="info-row"><dt>Date Range</dt><dd>@Model.DateRange</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="page-head reveal" style="padding-top:0;">
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-primary link-danger-btn">Yes, Delete</button>
+        <a class="btn btn-outline" asp-action="Index">Cancel</a>
+    </form>
+</section>

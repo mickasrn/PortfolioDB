@@ -1,0 +1,50 @@
+@model SorianoPortfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">Leadership &amp; Activities</p>
+    <h1>Edit Project</h1>
+</section>
+
+<section class="form-section reveal">
+    <div class="contact-form-card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="field">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" />
+                <span asp-validation-for="Title" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Category"></label>
+                <input asp-for="Category" />
+                <span asp-validation-for="Category" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Roles"></label>
+                <input asp-for="Roles" />
+                <span asp-validation-for="Roles" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DateRange"></label>
+                <input asp-for="DateRange" />
+                <span asp-validation-for="DateRange" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" rows="5"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a class="btn btn-outline" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>

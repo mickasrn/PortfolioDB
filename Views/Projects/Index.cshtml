@@ -1,0 +1,57 @@
+@model SorianoPortfolio.Models.ProjectsPageViewModel
+
+@{
+    ViewData["Title"] = "Work";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">Leadership &amp; Activities</p>
+    <h1>Selected Work</h1>
+    <p class="page-lede">Projects where I worked on the interface and the thinking behind it. Stored in MySQL, managed right here.</p>
+    <a class="btn btn-primary" asp-action="Create">+ Add New Project</a>
+</section>
+
+@if (TempData["StatusMessage"] != null)
+{
+    <div class="page-head" style="padding-top:0;">
+        <p class="status-banner">@TempData["StatusMessage"]</p>
+    </div>
+}
+
+<section class="project-grid reveal">
+    @foreach (var project in Model.Projects)
+    {
+        <article class="project-card">
+            <span class="project-tag">@project.Category</span>
+            <h2>@project.Title</h2>
+            <p class="project-roles">@project.Roles</p>
+            <p class="project-date">@project.DateRange</p>
+            <p class="project-desc">@project.Description</p>
+
+            <div class="card-actions">
+                <a asp-action="Details" asp-route-id="@project.Id">Details</a>
+                <a asp-action="Edit" asp-route-id="@project.Id">Edit</a>
+                <a asp-action="Delete" asp-route-id="@project.Id" class="link-danger">Delete</a>
+            </div>
+        </article>
+    }
+
+    @if (!Model.Projects.Any())
+    {
+        <p class="empty-note">No projects yet &mdash; add the first one above.</p>
+    }
+</section>
+
+<section class="page-head reveal">
+    <p class="eyebrow">Skills &amp; Interests</p>
+    <h1>What I Work With</h1>
+</section>
+
+<section class="skills reveal">
+    <div class="pill-group">
+        @foreach (var skill in Model.Skills)
+        {
+            <span class="pill @(skill.Type == "lead" ? "pill--lead" : skill.Type == "code" ? "pill--code" : "")">@skill.Name</span>
+        }
+    </div>
+</section>

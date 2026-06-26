@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] &mdash; Micka Andrea A. Soriano</title>
+    <meta name="description" content="Portfolio of Micka Andrea A. Soriano — UI/UX Designer and Business Analyst, BSIT student at PUP." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="grid-veil" aria-hidden="true"></div>
+
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">M</span><span class="brand-dot">.</span>A.S
+            </a>
+            <nav aria-label="Primary">
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About">About</a></li>
+                    <li><a asp-controller="Projects" asp-action="Index">Work</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact" class="nav-cta">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; @DateTime.Now.Year Micka Andrea A. Soriano <span class="dot">&middot;</span> Quezon City, Philippines</p>
+            <p class="footer-note">
+                Built with ASP.NET Core MVC + EF Core (MySQL) &mdash; full-stack activity.
+                <a asp-controller="Messages" asp-action="Index" class="footer-link">Inbox</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

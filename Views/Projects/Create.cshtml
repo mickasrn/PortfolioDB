@@ -1,0 +1,49 @@
+@model SorianoPortfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Add Project";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">Leadership &amp; Activities</p>
+    <h1>Add a Project</h1>
+</section>
+
+<section class="form-section reveal">
+    <div class="contact-form-card">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="field">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" placeholder="e.g. Aerial Wars" />
+                <span asp-validation-for="Title" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Category"></label>
+                <input asp-for="Category" placeholder="e.g. Web Game Application" />
+                <span asp-validation-for="Category" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Roles"></label>
+                <input asp-for="Roles" placeholder="e.g. Technical Designer (UI/UX) · Business Analyst" />
+                <span asp-validation-for="Roles" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DateRange"></label>
+                <input asp-for="DateRange" placeholder="e.g. March 2023 – 2024" />
+                <span asp-validation-for="DateRange" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" rows="5" placeholder="What did you do on this project?"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Project</button>
+                <a class="btn btn-outline" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>

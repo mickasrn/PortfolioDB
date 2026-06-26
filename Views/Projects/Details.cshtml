@@ -1,0 +1,22 @@
+@model SorianoPortfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<section class="page-head reveal">
+    <p class="eyebrow">@Model.Category</p>
+    <h1>@Model.Title</h1>
+    <p class="page-lede">@Model.Roles &middot; @Model.DateRange</p>
+</section>
+
+<section class="info-grid reveal" style="grid-template-columns: 1fr;">
+    <div class="info-card">
+        <p style="margin:0;">@Model.Description</p>
+    </div>
+</section>
+
+<section class="page-head reveal" style="padding-top:0;">
+    <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    <a class="btn btn-outline" asp-action="Index">Back to Work</a>
+</section>
